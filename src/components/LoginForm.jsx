@@ -12,20 +12,20 @@ function LoginForm({ accounts }) {
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // ✅ Password minimum 8 characters
+    
     if (password.length < 8) {
       setMessage("⚠️ Password must be at least 8 characters long.");
       return;
     }
 
-    // ✅ Match username & password from props array
+    
     const user = accounts.find(
       (acc) => acc.username === username.trim() && acc.password === password
     );
 
     if (user) {
       setLoggedInUser(user);
-      setMessage(`Welcome, ${user.name}! 🎉`);
+      setMessage(`Welcome, ${user.name}!`);
     } else {
       setLoggedInUser(null);
       setMessage("❌ Invalid username or password.");
